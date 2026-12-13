@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: closeroom-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_EMAIL
+        value: founder@closeroom.app
+      - key: DEMO_PASSWORD
+        value: volopay2026
+      - key: AUTH_SECRET
+        generateValue: true
+
